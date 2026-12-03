@@ -1,0 +1,10 @@
+{
+  "name": "apps-script-lead-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Apps Script lead capture, round-robin assignment and follow-up reminders (sample)",
+  "scripts": {
+    "test": "TZ=Asia/Kolkata node --test tests/logic.test.js"
+  },
+  "license": "MIT"
+}
