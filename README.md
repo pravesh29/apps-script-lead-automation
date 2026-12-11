@@ -4,6 +4,8 @@ A Google Apps Script project that turns a Google Form and a Google Sheet into a 
 
 > **This is a learning and portfolio sample.** Team members and addresses are placeholders (rep1@example.com). No code or data comes from any employer.
 
+![One simulated week of enquiries](docs/simulated_week.svg)
+
 ## Flow
 
 ~~~
@@ -37,6 +39,31 @@ Every day   ──► sendDailyDigest        new, open and overdue leads per own
 | Working-hours deadline | A lead that arrives at 18:30 on Saturday is due on Monday morning, not in the middle of the night. |
 | Duplicates logged, not dropped | The repeat enquiry stays visible and goes back to the person already handling that customer. |
 
+## Sample run
+
+`examples/simulate_day.js` runs the real rules in `Logic.gs` over a week of made-up enquiries (some duplicates, some junk numbers, one team member on leave), with no Google account needed:
+
+~~~bash
+TZ=Asia/Kolkata node examples/simulate_day.js
+~~~
+
+~~~
+Enquiries received      120
+Invalid phone and email 2
+Duplicates (30 days)    11
+New leads assigned      107
+Overdue follow-ups      43
+
+Lead summary for Mon Dec 07 2026
+
+Owner                 New (24h)  Open   Overdue
+Rep 1                 5          15     15
+Rep 2                 9          18     15
+Rep 4                 5          14     13
+~~~
+
+Rep 3 is marked inactive, so round-robin skips them.
+
 ## Set it up
 
 1. Create a Google Form with the questions **Name**, **Phone**, **Email**, **Source** and **Requirement**, and link it to a new spreadsheet.
@@ -61,6 +88,7 @@ src/Code.gs            triggers, sheet reads and writes, emails
 src/Logic.gs           pure business rules (tested)
 src/appsscript.json    manifest: time zone, runtime, minimal permissions
 tests/logic.test.js    unit tests
+examples/simulate_day.js  the rules on a simulated week, no Google account needed
 ~~~
 
 ## License
